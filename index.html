@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Dub App</title>
+</head>
+<body>
+
+<h2>Upload Audio for AI Dubbing</h2>
+
+<input type="file" id="audioFile">
+<button onclick="uploadAudio()">Dub Audio</button>
+
+<br><br>
+<audio id="player" controls></audio>
+
+<script>
+async function uploadAudio() {
+    const fileInput = document.getElementById("audioFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Select file first");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/dub/", {
+            method: "POST",
+            body: formData
+        });
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        document.getElementById("player").src = url;
+
+    } catch (error) {
+        alert("Server not reachable");
+        console.log(error);
+    }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
